@@ -257,6 +257,8 @@ export default function Footer() {
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className={`flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] text-[#A1A1AA] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue-500/50 hover:text-brand-blue-400 hover:shadow-[0_0_20px_2px_rgba(37,99,235,0.35)] ${focusRing}`}
                 >

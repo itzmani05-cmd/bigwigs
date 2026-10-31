@@ -63,30 +63,28 @@ export default function CookieConsent() {
       ref={barRef}
       role="region"
       aria-label="Cookie notice"
-      className="fixed inset-x-0 bottom-0 z-[9999] w-full bg-[#151718] border-t border-white/10"
+      className="fixed inset-x-3 bottom-3 z-[9999] rounded-xl border border-slate-200 bg-white p-4 shadow-[0_8px_30px_rgba(15,23,42,0.12)] sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[380px] sm:p-5"
     >
-      <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-3 px-6 py-4 sm:min-h-[80px] sm:flex-row sm:justify-between sm:gap-6 sm:py-0 lg:px-12">
-        <p className="text-center text-sm leading-relaxed text-slate-300 sm:text-left">
-          We use cookies to allow us to remember you. To find out more about the cookies we
-          use, see our{" "}
-          <HashLink href="/privacy-policy" className="font-bold text-white underline underline-offset-2">
-            Privacy Policy
-          </HashLink>{" "}
-          and{" "}
-          <HashLink href="/cookie-policy" className="font-bold text-white underline underline-offset-2">
-            Cookie Policy
-          </HashLink>
-          .
-        </p>
+      <p className="text-sm leading-relaxed text-slate-600">
+        We use cookies to remember your preferences and improve your experience. Learn more in
+        our{" "}
+        <HashLink href="/privacy-policy" className="font-medium text-brand-blue-600 underline underline-offset-2 hover:text-brand-blue-700">
+          Privacy Policy
+        </HashLink>{" "}
+        and{" "}
+        <HashLink href="/cookie-policy" className="font-medium text-brand-blue-600 underline underline-offset-2 hover:text-brand-blue-700">
+          Cookie Policy
+        </HashLink>
+        .
+      </p>
 
-        <button
-          type="button"
-          onClick={acceptCookies}
-          className="flex min-h-11 shrink-0 items-center justify-center rounded-md border border-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-300 hover:bg-white hover:text-black"
-        >
-          Accept
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={acceptCookies}
+        className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-500"
+      >
+        Accept
+      </button>
     </div>
   );
 }
