@@ -242,4 +242,5 @@ export const navItems: NavItem[] = [
 ];
 
 export const ctaItem = { name: "Contact Us", href: "/contact" };
+export const workOsItem = { name: "BIGWIGS WorkOS", href: "https://hrm.bigwigstech.com/" };
 export const demoItem = { name: "Book a Demo", href: "/demo" };

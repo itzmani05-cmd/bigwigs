@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, LogOut, ShieldCheck, Briefcase, User, UserPlus, Phone } from "lucide-react";
+import { ChevronDown, LogOut, ShieldCheck, Briefcase, User, UserPlus, Phone, Users, ArrowUpRight } from "lucide-react";
 
 import HashLink from "@/components/ui/HashLink";
 import type { NavItem } from "./navConfig";
-import { ctaItem } from "./navConfig";
+import { ctaItem, workOsItem } from "./navConfig";
 
 function initialsOf(name: string): string {
   return name
@@ -106,6 +106,18 @@ export default function MobileNav({ id, items, isOpen, onClose }: MobileNavProps
                 <div className="border-b border-slate-50" />
               </motion.div>
             ))}
+
+            <a
+              href={workOsItem.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="mt-3 flex items-center justify-center gap-1.5 px-5 py-3 rounded-full text-sm font-semibold text-slate-900 border border-indigo-100 bg-gradient-to-r from-blue-50 to-violet-100 select-none"
+            >
+              <Users size={16} />
+              {workOsItem.name}
+              <ArrowUpRight size={14} />
+            </a>
 
             <HashLink
               href={ctaItem.href}

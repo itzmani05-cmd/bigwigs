@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Menu, X, UserPlus, Phone } from "lucide-react";
+import { Menu, X, Phone, Users, ArrowUpRight } from "lucide-react";
 import { MotionConfig } from "framer-motion";
-import { navItems, ctaItem } from "./navbar/navConfig";
+import { navItems, ctaItem, workOsItem } from "./navbar/navConfig";
 import DesktopNav from "./navbar/DesktopNav";
 import MobileNav from "./navbar/MobileNav";
 import UserMenu from "./navbar/UserMenu";
@@ -66,6 +66,17 @@ export default function Navbar() {
           <DesktopNav items={navItems} pathname={pathname} activeHash={activeHash} />
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <a
+              href={workOsItem.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={workOsItem.name}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-indigo-100 bg-gradient-to-r from-blue-50 to-violet-100 px-3 xl:px-5 py-2.5 text-sm min-[1920px]:text-base font-semibold text-slate-900 whitespace-nowrap shadow-sm transition-all duration-300 hover:border-indigo-300 hover:shadow-md"
+            >
+              <Users size={16} />
+              <span className="hidden xl:inline">{workOsItem.name}</span>
+              <ArrowUpRight size={14} className="hidden xl:block" />
+            </a>
             <HashLink
               href={ctaItem.href}
               className="inline-flex items-center justify-center gap-2 border hover:border-slate-200 text-slate-700 px-5 py-2.5 rounded-md text-sm min-[1920px]:text-base font-semibold transition-all duration-300 hover:border-slate-900 bg-slate-900 text-white"
