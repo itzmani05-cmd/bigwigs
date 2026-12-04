@@ -3,6 +3,7 @@ import { ArrowRight, Users, ShieldCheck, Globe2, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 import HeroVisualAnimation from "@/components/hero/HeroVisualAnimation";
+import WorkOsCard from "@/components/hero/WorkOsCard";
 import { useParallax } from "@/hooks/useParallax";
 import appenLogo from "/data/trustedPartners/AppenLogo.webp";
 import imeritLogo from "/data/trustedPartners/ImeritLogo.webp";
@@ -26,14 +27,14 @@ interface PartnerLogo {
 // are already tightly cropped. max-h is tuned per logo so the actual glyphs
 // land at a consistent visual height instead of a consistent canvas height.
 const partnerLogos: PartnerLogo[] = [
-  { src: appenLogo, name: "Appen", maxHClass: "max-h-[16px] sm:max-h-[23px]" },
-  { src: imeritLogo, name: "iMerit", maxHClass: "max-h-[17px] sm:max-h-[25px]" },
-  { src: ivisionLogo, name: "ivision", maxHClass: "max-h-[36px] sm:max-h-[53px]" },
-  { src: bigwigsPartnerLogo, name: "Partner", maxHClass: "max-h-[18px] sm:max-h-[26px]" },
-  { src: prudentLogo, name: "Prudent Partners", maxHClass: "max-h-[30px] sm:max-h-[43px]" },
-  { src: tictagLogo, name: "Tictag", maxHClass: "max-h-[30px] sm:max-h-[44px]" },
-  { src: wiseplLogo, name: "WISEPL", maxHClass: "max-h-[19px] sm:max-h-[28px]" },
-  { src: u2dLogo, name: "UP2DATEZ", maxHClass: "max-h-[15px] sm:max-h-[23px]" },
+  { src: appenLogo, name: "Appen", maxHClass: "max-h-[16px] sm:max-h-[23px] lg:max-h-[31px]" },
+  { src: imeritLogo, name: "iMerit", maxHClass: "max-h-[17px] sm:max-h-[25px] lg:max-h-[34px]" },
+  { src: ivisionLogo, name: "ivision", maxHClass: "max-h-[36px] sm:max-h-[53px] lg:max-h-[72px]" },
+  { src: bigwigsPartnerLogo, name: "Partner", maxHClass: "max-h-[18px] sm:max-h-[26px] lg:max-h-[35px]" },
+  { src: prudentLogo, name: "Prudent Partners", maxHClass: "max-h-[30px] sm:max-h-[43px] lg:max-h-[58px]" },
+  { src: tictagLogo, name: "Tictag", maxHClass: "max-h-[30px] sm:max-h-[44px] lg:max-h-[59px]" },
+  { src: wiseplLogo, name: "WISEPL", maxHClass: "max-h-[19px] sm:max-h-[28px] lg:max-h-[38px]" },
+  { src: u2dLogo, name: "UP2DATEZ", maxHClass: "max-h-[15px] sm:max-h-[23px] lg:max-h-[31px]" },
 ];
 
 // Show a handful of logos at a time and rotate through the rest so the row
@@ -156,79 +157,106 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative w-full overflow-hidden bg-white">
-      <div className="mx-auto max-w-[1500px] 2xl:max-w-[1800px] min-[1920px]:max-w-[2200px] px-4 pt-4 pb-2 sm:px-8 lg:px-10 xl:px-12 lg:pt-6 lg:pb-10">
-        <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-[3fr_2fr] md:gap-8 min-[1440px]:grid-cols-[0.95fr_1.05fr] min-[1440px]:gap-14 2xl:gap-16">
-          <div className="flex flex-col items-start gap-3 text-left min-[1440px]:max-w-[620px] 2xl:max-w-[740px]">
-            <motion.span
-              variants={eyebrowVariants}
-              initial="hidden"
-              animate="visible"
-              className="text-xs min-[1920px]:text-sm pl-1 font-bold  tracking-[0.1em] text-brand-blue-600"
-            >
-              AI. Data. Digital Engineering.
-            </motion.span>
+      <div className="relative">
+        {/* Soft blue wave behind the WorkOS card and image mosaic. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1000 400"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block [mask-image:linear-gradient(to_right,black_55%,transparent_70%)]"
+        >
+          <defs>
+            <linearGradient id="hero-wave" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#eff6ff" />
+              <stop offset="100%" stopColor="#dbe4ff" />
+            </linearGradient>
+          </defs>
+          <path d="M180 400C340 360 420 250 480 150C545 40 660 20 1000 10V400Z" fill="url(#hero-wave)" opacity="0.6" />
+          <path d="M300 400C450 370 520 270 600 190C700 95 820 90 1000 70V400Z" fill="url(#hero-wave)" opacity="0.7" />
+        </svg>
+        <div className="relative mx-auto max-w-[1500px] 2xl:max-w-[1800px] min-[1920px]:max-w-[2200px] px-4 pt-4 pb-2 sm:px-8 lg:px-10 xl:px-12 lg:pt-6 lg:pb-10">
+          <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-[3fr_2fr] md:gap-8 xl:grid-cols-[minmax(0,1.15fr)_280px_minmax(0,1fr)] xl:gap-6 2xl:gap-12">
+            <div className="flex flex-col items-start gap-3 text-left min-[1440px]:max-w-[620px] 2xl:max-w-[740px]">
+              <motion.span
+                variants={eyebrowVariants}
+                initial="hidden"
+                animate="visible"
+                className="text-xs min-[1920px]:text-sm pl-1 font-bold  tracking-[0.1em] text-brand-blue-600"
+              >
+                AI. Data. Digital Engineering.
+              </motion.span>
 
-            <motion.h1
-              variants={headingVariants}
-              initial="hidden"
-              animate="visible"
-              className="text-4xl font-extrabold leading-[1.01] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[66px] min-[1920px]:text-[78px]"
-            >
-              Building Intelligent <br/>Solutions for a 
-              <br />
-              <span className="text-brand-blue-600">Global Future</span>
-            </motion.h1>
+              <motion.h1
+                variants={headingVariants}
+                initial="hidden"
+                animate="visible"
+                className="text-4xl font-extrabold leading-[1.01] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[58px] xl:text-[50px] min-[1440px]:text-[60px] 2xl:text-[62px] min-[1920px]:text-[78px]"
+              >
+                <span className="lg:whitespace-nowrap">Building Intelligent</span> <br/>Solutions for a 
+                <br />
+                <span className="text-brand-blue-600">Global Future</span>
+              </motion.h1>
 
-            <motion.p
-              variants={descriptionVariants}
-              initial="hidden"
-              animate="visible"
-              className="max-w-[460px] text-sm leading-relaxed text-slate-500 sm:text-base min-[1920px]:max-w-[560px] min-[1920px]:text-lg"
-            >
-              Partner with Bigwigs Technologies to unlock the power of your
-              data, automate operations, and deliver measurable business
-              outcomes at scale.
-            </motion.p>
+              <motion.p
+                variants={descriptionVariants}
+                initial="hidden"
+                animate="visible"
+                className="max-w-[460px] text-sm leading-relaxed text-slate-500 sm:text-base min-[1920px]:max-w-[560px] min-[1920px]:text-lg"
+              >
+                Partner with Bigwigs Technologies to unlock the power of your
+                data, automate operations, and deliver measurable business
+                outcomes at scale.
+              </motion.p>
+
+              <motion.div
+                variants={buttonsVariants}
+                initial="hidden"
+                animate="visible"
+                className="flex flex-wrap items-center gap-3 pt-2"
+              >
+                <motion.div variants={buttonVariants} className="w-full sm:w-auto">
+                  <MagneticButton
+                    href="/demo"
+                    magnetic={false}
+                    className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm min-[1920px]:text-base font-semibold text-white shadow-[0_14px_24px_-10px_rgba(11,23,66,0.55)] transition-colors duration-300 hover:bg-blue-600 select-none"
+                  >
+                    <span>Talk to an Expert</span>
+                    <ArrowRight size={16} />
+                  </MagneticButton>
+                </motion.div>
+                <motion.div variants={buttonVariants} className="w-full sm:w-auto">
+                  <MagneticButton
+                    href="/services"
+                    magnetic={false}
+                    className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#0b1742]/25 bg-white px-5 py-3 text-sm min-[1920px]:text-base font-semibold text-[#0b1742] transition-colors duration-300 hover:border-[#0b1742]/50 hover:bg-slate-50 select-none"
+                  >
+                    <span>Explore Our Services</span>
+                    <ArrowRight size={16} />
+                  </MagneticButton>
+                </motion.div>
+              </motion.div>
+            </div>
 
             <motion.div
-              variants={buttonsVariants}
+              variants={statsVariants}
               initial="hidden"
               animate="visible"
-              className="flex flex-wrap items-center gap-3 pt-2"
+              className="mx-auto w-full max-w-[320px] md:order-last md:col-span-2 xl:order-none xl:col-span-1"
             >
-              <motion.div variants={buttonVariants} className="w-full sm:w-auto">
-                <MagneticButton
-                  href="/demo"
-                  magnetic={false}
-                  className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm min-[1920px]:text-base font-semibold text-white shadow-[0_14px_24px_-10px_rgba(11,23,66,0.55)] transition-colors duration-300 hover:bg-blue-600 select-none"
-                >
-                  <span>Talk to an Expert</span>
-                  <ArrowRight size={16} />
-                </MagneticButton>
-              </motion.div>
-              <motion.div variants={buttonVariants} className="w-full sm:w-auto">
-                <MagneticButton
-                  href="/services"
-                  magnetic={false}
-                  className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#0b1742]/25 bg-white px-5 py-3 text-sm min-[1920px]:text-base font-semibold text-[#0b1742] transition-colors duration-300 hover:border-[#0b1742]/50 hover:bg-slate-50 select-none"
-                >
-                  <span>Explore Our Services</span>
-                  <ArrowRight size={16} />
-                </MagneticButton>
-              </motion.div>
+              <WorkOsCard />
+            </motion.div>
+
+            <motion.div
+              ref={visualRef}
+              variants={illustrationVariants}
+              initial="hidden"
+              animate="visible"
+              style={{ y: visualY }}
+              className="relative mx-auto aspect-[3/2] w-full max-w-[620px] sm:aspect-[6/5] xl:aspect-square lg:max-w-none min-[1440px]:mx-0 min-[1440px]:max-w-[720px] min-[1440px]:justify-self-end 2xl:max-w-[860px]"
+            >
+              <HeroVisualAnimation />
             </motion.div>
           </div>
-
-          <motion.div
-            ref={visualRef}
-            variants={illustrationVariants}
-            initial="hidden"
-            animate="visible"
-            style={{ y: visualY }}
-            className="relative mx-auto aspect-[3/2] w-full max-w-[620px] sm:aspect-[6/5] lg:max-w-none min-[1440px]:mx-0 min-[1440px]:max-w-[720px] min-[1440px]:justify-self-end 2xl:max-w-[860px]"
-          >
-            <HeroVisualAnimation />
-          </motion.div>
         </div>
       </div>
 
@@ -260,7 +288,7 @@ export default function Hero() {
           ))}
           </motion.div>
 
-          <div className="flex flex-col items-start gap-4 pr-2 pt-5 sm:items-end sm:gap-2 sm:pl-12 sm:pr-6 sm:pt-0 lg:pr-10">
+          <div className="flex flex-col items-start gap-4 pr-2 pt-5 sm:items-end sm:gap-1 sm:pl-12 sm:pr-6 sm:pt-0 lg:-mt-1 lg:self-start lg:pl-0 lg:pr-10">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-900 min-[1920px]:text-sm">
               Trusted by Global Enterprises
             </span>
@@ -271,17 +299,17 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="flex flex-wrap items-center gap-x-1 gap-y-2 sm:justify-end"
+                className="flex flex-wrap items-center gap-x-1 gap-y-2 sm:w-full sm:flex-nowrap sm:justify-end"
               >
                 {trustedPartnerLogoGroups[logoGroupIndex].map((logo) => (
                   <span
                     key={logo.src}
-                    className="flex h-11 w-24 shrink-0 items-center justify-center rounded-lg sm:h-16 sm:w-32"
+                    className="flex h-11 w-24 shrink-0 items-center sm:min-w-0 sm:shrink justify-center rounded-lg sm:h-16 sm:w-28 xl:h-18 xl:w-30 min-[1440px]:w-34"
                   >
                     <img
                       src={logo.src}
                       alt={logo.name}
-                      className={`h-auto w-auto max-w-[90px] object-contain sm:max-w-[130px] ${logo.maxHClass}`}
+                      className={`h-auto w-auto max-w-[90px] object-contain sm:max-w-[108px] xl:max-w-[120px] min-[1440px]:max-w-[136px] ${logo.maxHClass}`}
                     />
                   </span>
                 ))}
