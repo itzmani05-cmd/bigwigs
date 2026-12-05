@@ -16,19 +16,13 @@ export default function WorkOsCard() {
         For Bigwigs Employees
       </span>
 
-      <p className="mt-3 flex items-center gap-1 whitespace-nowrap text-[22px] font-semibold tracking-tight text-[#1232a8]">
-        BIGWIGS
-        {/* Crop the 735x218 logo from x=162 to drop its "B" icon. */}
-        <span className="relative block aspect-[573/218] h-11 overflow-hidden">
-          <img
-            src={workOsLogo}
-            alt="WorkOS"
-            width={735}
-            height={218}
-            className="absolute right-0 top-0 h-full w-auto max-w-none"
-          />
-        </span>
-      </p>
+      <img
+        src={workOsLogo}
+        alt="BIGWIGS WorkOS"
+        width={735}
+        height={218}
+        className="mt-3 h-auto w-full max-w-[180px]"
+      />
 
       <p className="mt-2 text-sm font-semibold leading-snug text-slate-900">
         One Team. One Workplace.
