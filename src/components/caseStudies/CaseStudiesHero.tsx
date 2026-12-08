@@ -72,7 +72,7 @@ export default function CaseStudiesHero() {
                                            <ArrowRight size={16} />
                                          </MagneticButton>
             <MagneticButton
-              href="#contact"
+              href="/contact"
               magnetic={false}
               className="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue-500 hover:text-brand-blue-600 select-none"
             >

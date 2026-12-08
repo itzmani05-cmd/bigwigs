@@ -10,7 +10,7 @@ const OPTIONAL_LINKS = [
   { label: "Services", href: "/#services" },
   { label: "Industries", href: "/industries" },
   { label: "Careers", href: "/careers" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const DESTINATIONS = [

@@ -1,4 +1,5 @@
 import { Suspense, lazy } from "react";
+import { Phone } from "lucide-react";
 import Hero from "@/components/Hero";
 import DomainTicker from "@/components/home/DomainTicker";
 import AboutSection from "@/components/home/AboutSection";
@@ -15,7 +16,7 @@ const WhyChooseSection = lazy(() => import("@/components/home/WhyChooseSection")
 const IndustriesSection = lazy(() => import("@/components/home/IndustriesSection"));
 const GlobalDeliverySection = lazy(() => import("@/components/home/GlobalDeliverySection"));
 const TestimonialsSection = lazy(() => import("@/components/home/TestimonialsSection"));
-const GetInTouchSection = lazy(() => import("@/components/home/GetInTouchSection"));
+const CTASection = lazy(() => import("@/components/ui/CTASection"));
 
 export default function Home() {
   const meta = getRouteMeta("/");
@@ -37,7 +38,13 @@ export default function Home() {
           <IndustriesSection />
           <GlobalDeliverySection />
           <TestimonialsSection />
-          <GetInTouchSection />
+          <CTASection
+            icon={Phone}
+            heading="Let’s Create What’s Next"
+            description="Talk to our AI experts and discover how Bigwigs Technologies can accelerate your business with enterprise-grade AI data services."
+            primaryAction={{ label: "Contact Us", href: "/contact" }}
+            secondaryAction={{ label: "Get a Quote", href: "/contact" }}
+          />
         </Suspense>
       )}
     </main>

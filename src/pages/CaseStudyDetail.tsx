@@ -70,8 +70,8 @@ export default function CaseStudyDetail() {
         icon={Rocket}
         heading="Ready To Build Your Success Story?"
         description="Partner with Bigwigs Technologies to develop scalable, intelligent, and future-ready digital solutions tailored to your business."
-        primaryAction={{ label: "Start Your Project", href: "#contact" }}
-        secondaryAction={{ label: "Talk To Our Experts", href: "#contact", showArrow: true }}
+        primaryAction={{ label: "Start Your Project", href: "/contact" }}
+        secondaryAction={{ label: "Talk To Our Experts", href: "/contact", showArrow: true }}
       />
     </main>
   );

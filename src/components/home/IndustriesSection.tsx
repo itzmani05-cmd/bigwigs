@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
-import CTASection from "@/components/ui/CTASection";
 import { useParallax } from "@/hooks/useParallax";
 import { industries, type Industry } from "./industries";
 
@@ -54,7 +53,7 @@ function IndustryCard({ industry, index }: { industry: Industry; index: number }
           {industry.description}
         </p>
         <a
-          href="#contact"
+          href="/contact"
           aria-label={`Learn more about ${industry.name} solutions`}
           className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-blue-600 transition-colors duration-300 hover:text-brand-blue-700"
         >
@@ -160,16 +159,6 @@ export default function IndustriesSection() {
             <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
-
-        <CTASection
-          withContainer={false}
-          className="mt-16"
-          icon={Phone}
-          heading="Let’s Create What’s Next"
-          description="Talk to our AI experts and discover how Bigwigs Technologies can accelerate your business with enterprise-grade AI data services."
-          primaryAction={{ label: "Contact Us", href: "#contact" }}
-          secondaryAction={{ label: "Get a Quote", href: "#contact" }}
-        />
       </Container>
     </section>
   );

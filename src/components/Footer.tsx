@@ -140,7 +140,7 @@ const linkGroups: LinkGroup[] = [
       { name: "Case Studies", href: "#" },
       { name: "Events", href: "/about#events" },
       { name: "Quality", href: "/quality" },
-      { name: "Contact Us", href: "#contact" },
+      { name: "Contact Us", href: "/contact" },
     ],
   },
 ];

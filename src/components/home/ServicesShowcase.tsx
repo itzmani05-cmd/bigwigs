@@ -101,7 +101,7 @@ function ShowcaseCard({ service, index }: { service: CoreService; index: number 
       </ul>
 
         <a
-          href={service.href ?? "#contact"}
+          href={service.href ?? "/contact"}
           className={`mt-auto pt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold ${s.ctaText}`}
         >
           {service.ctaLabel}
