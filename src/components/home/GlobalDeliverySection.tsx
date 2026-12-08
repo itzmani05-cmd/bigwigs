@@ -1,69 +1,44 @@
-import Container from "@/components/ui/Container";
+import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/scroll";
-import { useParallax } from "@/hooks/useParallax";
-import globalDeliveryMap from "@/assests/worldMap.webp";
-import globalDeliveryMapSmall from "@/assests/worldMap-sm.webp";
-
-interface Node {
-  id: string;
-  x: number;
-  y: number;
-  isHub?: boolean;
-}
+import Container from "@/components/ui/Container";
+import MagneticButton from "@/components/ui/MagneticButton";
+import DeliveryGlobe from "./DeliveryGlobe";
 
 export default function GlobalDeliverySection() {
-  const { ref: mapRef, y: mapY } = useParallax(20);
-
   return (
     <section
       id="global-delivery"
-      className="relative w-full scroll-mt-14 overflow-hidden bg-slate-50/60 py-16 lg:py-20"
+      // A little taller than the screen space under the scrolled navbar (4rem, 4.5rem on desktop).
+      className="relative isolate flex min-h-[calc(112svh-4rem)] w-full scroll-mt-16 flex-col overflow-hidden bg-[#111821] pt-8 lg:min-h-[calc(112svh-4.5rem)] lg:scroll-mt-18 lg:py-10"
     >
-      <Container className="relative z-10">
-        <ScrollReveal className="mx-auto max-w-2xl text-center">
-          <div className="flex items-center justify-center gap-3" aria-hidden="true">
-            <span className="h-px w-8 bg-orange-500/50" />
+      {/* On desktop the globe sits behind this column, so only the controls and
+          the globe itself take pointer events. */}
+      <Container className="pointer-events-none flex flex-1 flex-col items-center gap-6 lg:static lg:items-start lg:justify-center lg:gap-8">
+        <ScrollReveal className="pointer-events-auto max-w-xl text-center lg:text-left">
+          <div className="flex items-center justify-center gap-3 lg:justify-start" aria-hidden="true">
             <span className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase sm:text-sm">
               Global Delivery Model
             </span>
             <span className="h-px w-8 bg-orange-500/50" />
           </div>
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Think Global. <span className="text-brand-blue-500">Deliver Anywhere.</span>
+          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Think Global. <span className="text-sky-400">Deliver Anywhere.</span>
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-slate-500 sm:text-lg">
+          <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
             Our global delivery model combines the best talent, advanced technology, and
             agile processes to deliver exceptional results, anywhere in the world.
           </p>
+          <MagneticButton
+            href="/demo"
+            magnetic={false}
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-blue-600 select-none"
+          >
+            <span>Book a Demo</span>
+            <ArrowRight size={16} />
+          </MagneticButton>
         </ScrollReveal>
 
-        <ScrollReveal
-          ref={mapRef}
-          direction="none"
-          scale
-          duration={0.8}
-          delay={0.1}
-          style={{ y: mapY }}
-          className="relative mx-auto mt-6 w-full max-w-[1200px]"
-        >
-          <span className="sr-only">
-            Delivery locations: North America (On-site &amp; Nearshore), South America
-            (Nearshore Support), Europe (On-site &amp; Nearshore), India (Global Delivery
-            Hub), Asia (Delivery Center), Australia (Local Support).
-          </span>
-          <img
-            src={globalDeliveryMap}
-            srcSet={`${globalDeliveryMapSmall} 760w, ${globalDeliveryMap} 1400w`}
-            sizes="(min-width: 1200px) 1200px, 92vw"
-            alt=""
-            aria-hidden
-            loading="lazy"
-            decoding="async"
-            className="w-full select-none rounded-2xl aspect-[1672/941]"
-            draggable={false}
-          />
-
-        </ScrollReveal>
+        <DeliveryGlobe />
       </Container>
     </section>
   );
