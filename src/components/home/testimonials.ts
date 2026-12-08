@@ -41,7 +41,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t-4",
     quote:
-      "I have noticed that you and your team always work late for our project and sometimes even work during weekends or holiday. Thank you very much for your continued support for our project. It is appreciated because of your support and help that our project develops so quickly. In the future, let us work together to create a better tomorrow with higher quality, faster delivery, better management, and stronger cooperation!",
+      "I have noticed that you and your team always work late for our project and sometimes even work during weekends or holiday. Thank you very much for your continued support for our project. It is appreciated because of your support and help that our project develops so quickly.",
     name: "Nina",
     position: "Vendor Manager",
     company: "Appen China",
