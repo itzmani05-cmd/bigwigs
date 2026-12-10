@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bigwigs Assistant</title>
+<meta name="claude:search" content="A chatbot for Bigwigs Technologies that answers questions about the company, services, industries, certifications and contact details. It replies only from a built-in knowledge base, with set fallback replies when the answer is missing. Also called a FAQ bot or support assistant.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d4ed8;--edge:#cddbff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:#000;font:16px/1.55 Manrope,"Segoe UI",system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;height:100dvh;display:flex;flex-direction:column;background:#fff}
+@media(min-width:760px){.app{max-width:820px;height:min(820px,calc(100dvh - 48px));margin:24px;border:1px solid var(--edge);border-radius:32px;box-shadow:0 30px 70px -30px rgba(29,78,216,.45);overflow:hidden}}
+header{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--edge)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 8px 18px -8px var(--blue)}
+header h1{margin:0;font-size:1.05rem;font-weight:800}header p{margin:0;font-size:.8rem;color:var(--blue);font-weight:600}.grow{flex:1}
+.pill{background:#fff;border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer}
+.pill:hover{background:var(--blue);color:#fff}
+#log{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-direction:column;gap:10px;max-width:88%}.row.u{align-self:flex-end;align-items:flex-end}.row.b{align-self:flex-start}
+.m{padding:13px 18px;border-radius:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.u .m{background:var(--blue);color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 22px -12px var(--blue)}
+.b .m{background:#fff;border:1.5px solid var(--edge);border-bottom-left-radius:6px}
+.b .m a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.fu{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.86rem;cursor:pointer;box-shadow:0 6px 16px -10px var(--blue)}
+.chip:hover{background:var(--blue);color:#fff}
+.dots{display:inline-flex;gap:4px;padding:4px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+form{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--edge)}
+input{flex:1;min-width:0;padding:14px 22px;border:1.5px solid var(--edge);border-radius:999px;background:#fff;color:#000;font:inherit}
+input:focus{border-color:var(--blue);outline:none}
+.send{width:50px;height:50px;border:0;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 22px -8px var(--blue)}.send svg{width:20px;height:20px}
+.send:hover{background:#000}
+a:focus-visible,button:focus-visible{outline:2px solid #000;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="av">B</div><div class="grow"><h1>Bigwigs Assistant</h1><p>Bigwigs Technologies</p></div><button class="pill" id="clr" type="button">Clear</button></header>
+<div id="log" aria-live="polite"></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Ask a question…" aria-label="Your question"><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+<script>
+const FB={off:"Sorry, I can only help with questions about Bigwigs Technologies. Please ask about our services, industries, company or how to contact us.",
+nokb:"I don’t have that detail right now. Please contact our team at +91 93447 69914 or vignesh@bigwigstech.com and they will be happy to help."};
+/* Knowledge base: t=title, k=keywords, a=answer. Every answer is copied from the provided JSON. */
+const KB=[
+{t:"What Bigwigs does",k:"bigwigs company do overview about who technologies partner offer tagline headline description expertise area",a:"Bigwigs Technologies Private Limited is a trusted AI Data Services and Technology partner. It helps global enterprises build intelligent products through AI data annotation, Generative AI, enterprise software development, healthcare AI, and multilingual data solutions.\nTagline: AI. Data. Digital Engineering.\nExpertise areas: AI Data Annotation, Generative AI, Healthcare AI, Language Services, Software Development, Computer Vision."},
+{t:"Founding and history",k:"founded founding when start began history timeline story year 2013 2016 2018 2020 2022 2024 2026 journey establish",a:"The company began its journey in 2013.\n• 2013 The Beginning: reliable technology and data-driven services for businesses worldwide.\n• 2016 Growth: expanded team, capabilities and service portfolio.\n• 2018 Data & Technology: digital publishing, data processing, transcription and technology-enabled business services.\n• 2020 AI Data Solutions: AI/ML data services for computer vision and intelligent systems.\n• 2022 Advanced Annotation: 2D/3D LiDAR, Radar, ADAS, GIS, segmentation, object detection and keypoint annotation.\n• 2024 Diversification: AI data services, medical data annotation, ePublishing, PDF remediation, transcription and BPO solutions.\n• 2026 The Next Chapter: a stronger global presence with next-generation AI data, automation and digital transformation services."},
+{t:"Mission, vision and values",k:"mission vision values innovation integrity excellence purpose goal believe principle culture",a:"Mission: To leverage our expertise in composite products to deliver high quality services inspired by creativity and innovation. We dream to be the go-to BPO organization that tailors our services to match our client requirements in the most effective way.\nVision: To become the standard of excellence in customer services and inspire other brands to do the same.\nValues:\n• Innovation: we continuously explore better ideas and emerging technologies.\n• Integrity: we build relationships through transparency, trust, and accountability.\n• Excellence: we are committed to delivering quality in everything we do."},
+{t:"Certifications",k:"certification certifications certified iso 27001 9001 security standard compliance quality management accreditation",a:"• ISO/IEC 27001:2013 (Information Security Management): certifies that the information security management system meets the international standard for protecting client data, covering confidentiality, integrity, and availability.\n• ISO 9001:2015 (Quality Management System): certifies that the quality management system consistently delivers services that meet client requirements and regulatory standards."},
+{t:"Key numbers",k:"stats statistics numbers figures experience experts employees clients accuracy satisfaction retention countries projects tasks images size team how many much big",a:"Figures differ between pages of the website, so here they are as shown:\n• Experience: 13+ years (home page hero); 12+ years in business (home page); 10+ years of excellence (about page)\n• Experts: 75+\n• Global clients: 50+\n• Tasks completed: 10M+\n• Quality accuracy: 99.5%\n• Client satisfaction: 99%\n• Client retention: 98%\n• Countries served: 7+\n• Images annotated: 100M+ (home page); data points annotated: 50M+ (case studies page)\n• Average QA accuracy: 98%+ (case studies page)\n• Projects: 500+ successful (home); 150+ delivered (about); 120+ delivered (services)\n• Industries served: 10+\n• Faster delivery: 40% (services page)"},
+{t:"Services overview",k:"services service offer offering provide portfolio list solutions capabilities products",a:"Bigwigs services:\n• AI Data Annotation\n• Generative AI & LLM Services\n• Software Development\n• Healthcare AI / Medical Image Annotation\n• Language & Content Services\n• Translation & Localization\n• Transcription Services\n• Voice & Speech Data Collection\n• Data Collection & AI Datasets\n• Data Validation & QA\n• Digital Publishing\n• AI Agents & Automation\nAsk about any of them for details."},
+{t:"AI Data Annotation",k:"annotation annotate label labeling image video bounding box polygon segmentation semantic instance keypoint lidar point cloud ocr document radar adas gis computer vision machine learning training data",a:"AI Data Annotation: accurate, scalable annotation for computer vision and ML projects (image, video, LiDAR and OCR annotation).\nOfferings: Image Annotation, Video Annotation, Bounding Boxes, Polygon Annotation, Semantic Segmentation, Instance Segmentation, Keypoint Annotation, LiDAR & Point Cloud Annotation, OCR & Document Annotation, Data Labeling.\nThe company also supports 2D/3D LiDAR, Radar, ADAS, GIS and medical image annotation."},
+{t:"Generative AI & LLM Services",k:"generative genai gen llm chatbot chatbots agent agents rag retrieval augmented prompt engineering workflow automation knowledge base language model",a:"Generative AI & LLM Services: build intelligent applications powered by LLMs, AI agents, RAG, and intelligent workflow automation.\nOfferings: LLM Data Preparation, Prompt Engineering, AI Chatbots, AI Agents, AI Workflow Automation, Knowledge Base Solutions, Retrieval-Augmented Generation (RAG).\nAI Agents & Automation covers autonomous agents that execute enterprise workflows end-to-end."},
+{t:"Software Development",k:"software development develop web mobile app application cloud api integration modernization custom enterprise engineering website build",a:"Software Development: design and build secure, scalable digital products (custom, cloud-native software engineering).\nOfferings: Custom Software Development, Enterprise Applications, Web Development, Mobile App Development, Cloud Solutions, API Development, System Integration, Application Modernization."},
+{t:"Healthcare AI",k:"healthcare health medical clinical nlp diagnostics diagnosis radiology life sciences digital health hospital",a:"Healthcare AI / Medical Image Annotation: technology solutions for healthcare and life sciences, with clinically-aware imaging models and workflows.\nOfferings: Medical Image Annotation, Clinical NLP, Medical Data Processing, Healthcare Analytics, AI Support for Diagnostics, Digital Health Solutions."},
+{t:"Language services",k:"language translation translate localization transcription transcribe audio voice speech multilingual pdf accessibility content conversational",a:"Language & Content Services: high-quality multilingual support for global businesses. Includes Translation, Transcription, Audio Processing, Voice Data Collection, Localization and PDF Accessibility.\n• Translation & Localization: multilingual content, software, and web experiences.\n• Transcription: AI-assisted, human-reviewed audio and video transcription.\n• Voice & Speech Data Collection: enterprise speech datasets for voice AI and conversational AI."},
+{t:"Data collection and QA",k:"data collection dataset datasets crowdsourcing synthetic validation qa quality assurance benchmarking accuracy",a:"• Data Collection & AI Datasets: custom datasets, crowdsourcing, and synthetic data for AI training.\n• Data Validation & QA: annotation QA, dataset validation, and accuracy benchmarking at scale.\nQuality is backed by multi-level quality assurance and a 99.5% accuracy benchmark."},
+{t:"Digital Publishing",k:"publishing publish ebook epub xml pdf media remediation epublishing",a:"Digital Publishing: XML-first publishing, eBook conversion, and accessible EPUB & PDF. The company also works on ePublishing and PDF remediation."},
+{t:"Industries served",k:"industries industry sector sectors vertical verticals serve domain",a:"Bigwigs serves: Healthcare, Automotive, Retail & E-commerce, Banking & Finance, Manufacturing, Agriculture, Smart Cities, Logistics & Supply Chain, Education & eLearning, Government & Public Sector, and Publishing & Media, with domain specialists for each vertical."},
+{t:"Industry details",k:"healthcare automotive retail ecommerce banking finance manufacturing agriculture smart cities logistics supply chain education elearning government public publishing media drone fraud robotics warehouse",a:"• Healthcare: medical image annotation, clinical NLP, medical AI, disease detection, radiology AI data.\n• Automotive: ADAS, autonomous driving, LiDAR annotation, sensor fusion, ADAS datasets.\n• Retail & E-commerce: recommendation engine, OCR, customer analytics, image recognition, shelf monitoring, product categorization.\n• Banking & Finance: fraud detection, risk analysis, document AI.\n• Manufacturing: robotics, quality inspection, industrial AI, defect detection with computer vision.\n• Agriculture: drone analytics, crop monitoring, satellite AI, precision farming.\n• Smart Cities: GIS, traffic intelligence, urban analytics, infrastructure monitoring.\n• Logistics & Supply Chain: warehouse automation, route optimization, supply chain AI.\n• Education & eLearning: LMS platforms, AI tutoring, digital publishing, accessibility.\n• Government & Public Sector: digital government platforms, smart cities, secure citizen services.\n• Publishing & Media: XML-first publishing, AI content tagging, accessible EPUB & PDF."},
+{t:"Delivery process",k:"process stages steps workflow approach methodology delivery discover scope deliver validate support analyze build deploy sprint",a:"Services page (5 stages): Discover, Scope, Deliver, Validate, Support.\nIndustry projects (6 stages): Discover, Analyze, Build, Validate, Deploy, Support.\nDetails: Discover = understand goals, workflows and constraints; Scope = define timeline, team and architecture; Deliver = sprint-based execution; Validate = quality and security reviewed at every stage; Support = ongoing monitoring, iteration and support after launch."},
+{t:"Engagement models and combining services",k:"engagement model models dedicated team fixed price tm time material combine multiple flexible hire contract",a:"Engagement models: dedicated team, fixed price, or T&M (time and material).\nYou can combine multiple services in one engagement. Most enterprise engagements blend two or more services, for example data annotation feeding a Generative AI pipeline, or software development alongside ongoing QA. Teams work from a shared roadmap."},
+{t:"Why Bigwigs and security",k:"why choose difference advantage benefit secure security protect privacy confidential trust reliable quality fast delivery scalable transparent",a:"Why choose Bigwigs:\n• Enterprise-Grade Security: ISO 27001 certified with robust data security and compliance standards.\n• High Quality & Accuracy: rigorous QA ensuring 99.5% accuracy in every deliverable.\n• Scalable & Flexible: engagement models and teams that scale to your needs.\n• Expert & Dedicated Teams: skilled professionals with deep domain knowledge.\n• On-Time Delivery: agile processes to meet your deadlines.\n• Transparent Communication: clear, consistent and proactive.\nAlso: senior delivery teams, one partner for every domain, security and compliance reviewed at each stage, long-term partnership, predictable timelines, and global collaboration across time zones."},
+{t:"Business contact",k:"contact phone number call email reach talk enquiry inquiry business quote demo form support helpline whatsapp",a:"Business enquiries:\n• Phone: +91 93447 69914\n• Email: vignesh@bigwigstech.com\n• Availability: Monday – Sunday, 24/7\nYou can also use the website contact form (Name, Company Name (optional), Email, Contact Number, Message) or the Get a Quote / Request A Quote buttons."},
+{t:"Careers and HR",k:"career careers job jobs apply hiring hire interview hr vacancy vacancies recruitment employment work opening",a:"For jobs and interview enquiries contact HR:\n• Phone: +91 63824 73625\n• Email: hr@bigwigstech.com\n• Availability: Monday – Saturday, 9:30 AM – 6:00 PM\nYou can also visit the Careers page on the website."},
+{t:"Office address",k:"address office location located where situated place map mathur tamil nadu india pincode headquarters visit",a:"Bigwigs Technologies Private Limited, 2nd Floor, Vijaya Mini Hall, 206, Mathur, Tamil Nadu – 622515, India. (Google Maps lists the same office with pincode 620007.)"},
+{t:"BIGWIGS WorkOS",k:"workos employee portal hrm projects training policies internal login",a:"BIGWIGS WorkOS is the internal workplace portal for Bigwigs employees (tagline: One Team. One Workplace. One Experience.). Modules: HRM, Projects, Training and Policies. It is not for customers."},
+{t:"Testimonials",k:"testimonial testimonials review reviews feedback customer client say letsify gts tictag ramesh ankitha wayney",a:"Client feedback:\n• Ramesh, Project Manager, Letsify Sigma4Solutions: great service on the agreed schedule; staff and technicians are willing to work around the customer’s schedule.\n• Ankitha Prasad, Project Head, GTS: very pleased with quality and timeliness; would return for annotation services.\n• Wayney, Project Manager, TicTag: positive experience; responsive, adaptable team committed to quality."},
+{t:"Events and culture",k:"events event culture celebration gallery team outing sports tournament festival christmas moments milestones",a:"The About page has an “Events At Bigwigs” gallery (Moments & Milestones) with celebrations, team outings, sports tournaments, and festival and Christmas get-togethers."},
+{t:"Case studies",k:"case study studies project example results success portfolio proof",a:"The Case Studies page is titled “Transforming Data Into AI Intelligence”. It shows 10+ industries served, 50M+ data points annotated and 98%+ average QA accuracy. Individual case study details are not available to me right now. For those, contact +91 93447 69914 or vignesh@bigwigstech.com, or use the Talk to an Expert / Request A Quote buttons."},
+{t:"Details not published",k:"pricing price cost fee rate charge startup startups quick quickly timeline custom enterprise deployment deployments large datasets budget estimate",a:"@nokb"},
+{t:"Website navigation",k:"website site menu navigation page pages button buttons social linkedin youtube footer privacy terms cookie policy",a:"Main menu: Home, About, Services, Industries, Case Studies, Careers. The company menu covers About Us, Careers, Certifications, Case Studies, Events, Quality and Contact Us. Footer links: Privacy Policy, Terms of Service, Cookie Policy. Social: LinkedIn and YouTube. Website: https://www.bigwigstech.com/"},
+{t:"Global delivery",k:"global worldwide international timezone zones countries delivery remote",a:"Bigwigs combines talent, advanced technology and agile processes for global delivery. Teams work across time zones to deliver results faster. It has served clients in 7+ countries."}
+];
+const STOP=new Set("a an the is are was were be do does did can could would should will i you your we our us me my of to in on at for with and or but if as it its this that these those what which who whom how when where why tell about please any some there have has had give show want need know like also from by into than then so just more get am".split(" "));
+function st(w){w=w.toLowerCase();if(w.endsWith("ies")&&w.length>4)w=w.slice(0,-3)+"y";else for(const s of["ing","ed","s"])if(w.length>s.length+3&&w.endsWith(s)&&!w.endsWith("ss")){w=w.slice(0,-s.length);break}if(w.length>4&&w.endsWith("e"))w=w.slice(0,-1);return w}
+const tok=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)).map(st);
+KB.forEach(c=>{c.ks=new Set(tok(c.k));c.ts=new Set(tok(c.t))});
+const VOC=new Set();KB.forEach(c=>c.ks.forEach(x=>VOC.add(x)));
+["bigwig","ceo","founder","owner","salary","revenue","employee","headcount","funding","competitor","client","customer"].forEach(w=>VOC.add(st(w)));
+/* Referral links live inside the answer text. Only the site home URL, phones, emails and the office address (from the KB) are linked; page-level paths are not in the KB. */
+const SITE="https://www.bigwigstech.com/",NOREAD=new Set(["Business contact","Careers and HR","Office address","Details not published","Website navigation"]);
+const SV="What services do you offer?",IN="Which industries do you serve?",CE="What certifications do you have?",CT="How can I contact the business team?",EN="What engagement models are available?",OF="Where is your office?";
+function reply(text){
+ const raw=text.trim().toLowerCase(),n=raw.split(/\s+/).length;
+ if(/^(hi|hello|hey|hii|good (morning|afternoon|evening)|namaste|vanakkam)\b/.test(raw)&&n<=4)return{t:"Hello! I can answer questions about Bigwigs Technologies: its services, industries, certifications, process and contact details. What would you like to know?"};
+ if(/^(thanks|thank you|bye|ok|okay|great)\b/.test(raw)&&n<=3)return{t:"You’re welcome! Ask anything else about Bigwigs Technologies."};
+ const q=[...new Set(tok(text))];
+ const sc=KB.map(c=>({c,s:q.reduce((a,w)=>a+(c.ks.has(w)?3:0)+(c.ts.has(w)?2:0),0)})).sort((a,b)=>b.s-a.s);
+ if(!sc[0]||sc[0].s<3)return{t:q.some(w=>VOC.has(w))?FB.nokb:FB.off};
+ const pick=[sc[0]];
+ if(sc[1]&&sc[1].s>=sc[0].s*.75&&sc[1].s>=3)pick.push(sc[1]);
+ if(pick.some(p=>p.c.a==="@nokb"))return{t:"That detail is not published on the website. Please contact the business team at +91 93447 69914 or vignesh@bigwigstech.com, or use the Get a Quote / Request A Quote option."};
+ let t=pick.map(p=>p.c.a).join("\n\n");
+ if(!pick.every(p=>NOREAD.has(p.c.t)))t+="\n\nRead more: "+SITE;
+ return{t};
+}
+const LRE=/(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+91 \d{5} \d{5}|Bigwigs Technologies Private Limited, 2nd Floor[^.]*?India)/g;
+function linkify(box,text){text.split(LRE).forEach((p,i)=>{if(i%2===0){box.appendChild(document.createTextNode(p));return}
+ const a=document.createElement("a");a.textContent=p;
+ if(p.startsWith("http")){a.href=p}else if(p.includes("@")){a.href="mailto:"+p}else if(p.startsWith("+")){a.href="tel:"+p.replace(/\s/g,"")}else{a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p)}
+ if(!/^(mailto|tel):/.test(a.href)){a.target="_blank";a.rel="noopener noreferrer"}box.appendChild(a)})}
+const log=document.getElementById("log"),qi=document.getElementById("q");
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+function add(cls,text,chips){const row=el("div","row "+cls),m=el("div","m");linkify(m,text);row.appendChild(m);
+ if(chips){const d=el("div","fu");chips.forEach(f=>{const b=el("button","chip");b.type="button";b.textContent=f;b.onclick=()=>ask(f);d.appendChild(b)});row.appendChild(d)}
+ log.appendChild(row);log.scrollTop=log.scrollHeight;return row}
+function ask(text){if(!text.trim())return;add("u",text);const t=add("b","");t.firstChild.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+ setTimeout(()=>{t.remove();add("b",reply(text).t)},380)}
+function start(){log.innerHTML="";add("b","Hi, I’m the Bigwigs assistant. Ask me about our company, services, industries or how to reach the team.",[SV,IN,CE,CT,EN,OF])}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=qi.value;qi.value="";ask(v)};
+document.getElementById("clr").onclick=start;
+start();
+</script>
+</body>
+</html>

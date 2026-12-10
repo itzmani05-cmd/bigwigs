@@ -11,6 +11,8 @@ import ScrollToTop from "@/components/ScrollToTop";
 import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import WebSiteJsonLd from "@/components/seo/WebSiteJsonLd";
 import LaunchGate from "@/components/LaunchGate";
+import HelpButton from "@/components/HelpButton";
+
 
 const About = lazy(() => import("@/pages/About"));
 const Industries = lazy(() => import("@/pages/Industries"));
@@ -44,6 +46,7 @@ const DigitalPublishing = lazy(() => import("@/pages/DigitalPublishing"));
 const AiDataAnnotation = lazy(() => import("@/pages/AiDataAnnotation"));
 const GenerativeAI = lazy(() => import("@/pages/GenerativeAi"));
 const AIAgentsAutomation = lazy(() => import("@/pages/AiAgentsAutomation"));
+const HelpPage =lazy(()=> import("@/pages/HelpPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export default function App() {
@@ -99,6 +102,7 @@ export default function App() {
           <Route path="/service/generative-ai" element={<GenerativeAI />} />
           <Route path="/service/ai-agents-automation" element={<AIAgentsAutomation />} />
 
+          <Route path="/help" element={<HelpPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
@@ -106,6 +110,7 @@ export default function App() {
       <Footer />
       <CookieConsent />
       <ScrollToTop />
+      <HelpButton/>
       </LaunchGate>
     </MotionConfig>
   );
