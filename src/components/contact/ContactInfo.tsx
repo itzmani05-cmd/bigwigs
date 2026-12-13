@@ -1,95 +1,111 @@
-import { Phone, Mail } from "lucide-react";
-import Container from "@/components/ui/Container";
+import { ArrowUpRight, BriefcaseBusiness, Mail, Phone, UserPlus } from "lucide-react";
 import { LinkedInIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
-import { ScrollStagger, ScrollStaggerItem } from "@/components/scroll";
 
-const CARDS = [
+const GROUPS = [
   {
-    icon: Phone,
-    title: "Call Us",
-    rows: [
-      { label: "Business Enquiries", value: "+91 93447 69914", href: "tel:+919344769914" },
-      { label: "Career Enquiries", value: "+91 63824 73625", href: "tel:+916382473625" },
-    ],
+    icon: BriefcaseBusiness,
+    title: "Business enquiries",
+    subtitle: "Projects, services and demos",
+    headerClass: "bg-brand-blue-50",
+    badgeClass: "bg-brand-blue-500",
+    accentClass: "text-brand-blue-500",
+    phone: "+91 93447 69914",
+    email: "vignesh@bigwigstech.com",
   },
   {
-    icon: Mail,
-    title: "Mail Us",
-    rows: [
-      { label: "Business Enquiries", value: "vignesh@bigwigstech.com", href: "mailto:vignesh@bigwigstech.com" },
-      { label: "Career Enquiries", value: "hr@bigwigstech.com", href: "mailto:hr@bigwigstech.com" },
-    ],
+    icon: UserPlus,
+    title: "Career enquiries",
+    subtitle: "Jobs and applications",
+    headerClass: "bg-orange-50",
+    badgeClass: "bg-orange-700",
+    accentClass: "text-orange-700",
+    phone: "+91 63824 73625",
+    email: "hr@bigwigstech.com",
   },
 ];
 
 const SOCIAL_LINKS = [
-  { Icon: LinkedInIcon, label: "LinkedIn", href: "https://www.linkedin.com/company/bigwigs-technologies" },
-  { Icon: YoutubeIcon, label: "YouTube", href: "https://www.youtube.com/@vigneshragupathy9340" },
+  {
+    icon: LinkedInIcon,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/bigwigs-technologies",
+    hoverClass: "hover:bg-[#0a66c2]",
+  },
+  {
+    icon: YoutubeIcon,
+    label: "YouTube",
+    href: "https://www.youtube.com/@vigneshragupathy9340",
+    hoverClass: "hover:bg-[#cc0000]",
+  },
 ];
 
 export default function ContactInfo() {
   return (
-    <section className="relative w-full overflow-hidden bg-white pb-16 lg:pb-20">
-      <Container className="relative z-10">
-        <ScrollStagger as="div" staggerDelay={0.08} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <ScrollStaggerItem
-                key={card.title}
-                as="div"
-                direction="up"
-                distance={24}
-                className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.18)] sm:p-8"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-blue-50 text-brand-blue-600">
-                  <Icon size={18} strokeWidth={1.75} />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-slate-900">{card.title}</h3>
-                <div className="mt-4 flex flex-col gap-3">
-                  {card.rows.map((row) => (
-                    <div key={row.label}>
-                      <span className="block text-[11px] text-slate-400">{row.label}</span>
-                      <a
-                        href={row.href}
-                        className="text-sm font-semibold text-slate-900 hover:text-brand-blue-600"
-                      >
-                        {row.value}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </ScrollStaggerItem>
-            );
-          })}
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {GROUPS.map((group) => {
+        const GroupIcon = group.icon;
+        const rows = [
+          { icon: Phone, label: "Call us", value: group.phone, href: `tel:${group.phone.replace(/\s/g, "")}` },
+          { icon: Mail, label: "Email us", value: group.email, href: `mailto:${group.email}` },
+        ];
 
-          <ScrollStaggerItem
-            as="div"
-            direction="up"
-            distance={24}
-            className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.18)] sm:p-8"
+        return (
+          <section
+            key={group.title}
+            className="overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-[0_16px_40px_-28px_rgba(15,23,42,0.18)]"
           >
-            <h3 className="text-base font-bold text-slate-900">Follow Us</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-              Stay updated with our latest news and stories.
-            </p>
-            <div className="mt-4 flex items-center gap-3">
-              {SOCIAL_LINKS.map(({ Icon, label, href }) => (
+            <div className={`flex items-center gap-4 p-5 ${group.headerClass}`}>
+              <span
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${group.badgeClass}`}
+              >
+                <GroupIcon size={20} strokeWidth={1.75} />
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">{group.title}</h3>
+                <p className="text-sm text-slate-600">{group.subtitle}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 p-3">
+              {rows.map(({ icon: RowIcon, label, value, href }) => (
                 <a
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-blue-50 text-brand-blue-600 transition-colors duration-300 hover:bg-brand-blue-500 hover:text-white"
+                  className="flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 transition-colors duration-300 hover:border-slate-300 hover:bg-white"
                 >
-                  <Icon className="h-4 w-4" />
+                  <RowIcon size={20} strokeWidth={1.75} className={`shrink-0 ${group.accentClass}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs text-slate-600">{label}</span>
+                    <span className="block break-all text-base font-semibold text-slate-900">{value}</span>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden className="shrink-0 text-slate-500" />
                 </a>
               ))}
             </div>
-          </ScrollStaggerItem>
-        </ScrollStagger>
-      </Container>
-    </section>
+          </section>
+        );
+      })}
+
+      <section className="flex flex-wrap items-center justify-between lg:col-span-2 gap-4 rounded-[20px] border border-slate-200 bg-white p-5 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.18)]">
+        <div>
+          <h3 className="text-lg font-bold text-slate-900">Follow us</h3>
+          <p className="text-sm text-slate-600">News and updates from our team</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {SOCIAL_LINKS.map(({ icon: SocialIcon, label, href, hoverClass }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-transparent hover:text-white ${hoverClass}`}
+            >
+              <SocialIcon className="h-4 w-4" />
+              {label}
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
